@@ -148,7 +148,6 @@
   </footer>
 
   <script>
-    // यहाँ अपना GOOGLE APPS SCRIPT WEB APP URL पेस्ट करें
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbztCiNN_o1O6AoYtpaI_Rv9mGQFcNK3pQ4XLC6062jMXGzg0yJfgB1ediHFcKpcNdOs/exec";
 
     document.getElementById("jobForm").addEventListener("submit", function (e) {
@@ -191,21 +190,32 @@
 
         fetch(SCRIPT_URL, {
           method: "POST",
+          redirect: "follow",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+          },
           body: JSON.stringify(payload)
         })
-        .then(res => res.json())
-        .then(response => {
-          if (response.status === "success") {
-            document.getElementById("formCard").classList.add("hidden");
-            document.getElementById("successCard").classList.remove("hidden");
-          } else {
-            alert("Error: " + response.message);
+        .then(res => res.text())
+        .then(text => {
+          try {
+            const response = JSON.parse(text);
+            if (response.status === "success") {
+              document.getElementById("formCard").classList.add("hidden");
+              document.getElementById("successCard").classList.remove("hidden");
+            } else {
+              alert("Script Error: " + response.message);
+              btn.disabled = false;
+              btn.innerHTML = `<span>Submit Application / आवेदन जमा करें</span>`;
+            }
+          } catch (err) {
+            alert("Permission Error! Apps Script को Deploy करते समय 'Who has access' में 'Anyone' चुनें।");
             btn.disabled = false;
             btn.innerHTML = `<span>Submit Application / आवेदन जमा करें</span>`;
           }
         })
         .catch(err => {
-          alert("Network error! कृपया दोबारा प्रयास करें।");
+          alert("Network Error: " + err.message);
           btn.disabled = false;
           btn.innerHTML = `<span>Submit Application / आवेदन जमा करें</span>`;
         });
