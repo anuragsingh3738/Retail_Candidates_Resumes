@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Retail Careers Portal | Apply for Sales & Store Jobs</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between">
+
+  <!-- Header -->
+  <header class="bg-indigo-900 text-white py-5 px-4 shadow-md">
+    <div class="max-w-2xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <div>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Retail Staffing & Careers</h1>
+        <p class="text-indigo-200 text-xs sm:text-sm">Direct Hiring for Leading Retail Brands & Malls</p>
+      </div>
+      <span class="inline-block bg-emerald-500 text-white text-xs font-semibold px-3 py-1 rounded-full w-fit">
+        100% Free Job Placement
+      </span>
+    </div>
+  </header>
+
+  <!-- Main Form Container -->
+  <main class="max-w-2xl w-full mx-auto px-4 py-8 flex-grow">
+    <div id="formCard" class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6 sm:p-8">
+      <div class="mb-6 border-b border-slate-100 pb-4">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900">Submit Your Resume / जॉब के लिए आवेदन करें</h2>
+        <p class="text-sm text-slate-500 mt-1">
+          Salary ₹18,000 – ₹35,000 + PF/ESIC | Locations: Gurgaon, Delhi NCR, Chennai, Bangalore, Hyderabad & Pan India
+        </p>
+      </div>
+
+      <form id="jobForm" class="space-y-4">
+        <!-- Full Name -->
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1">Full Name (पूरा नाम) *</label>
+          <input type="text" id="name" required placeholder="e.g. Rahul Sharma"
+            class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm" />
+        </div>
+
+        <!-- Mobile & Email -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">Mobile / WhatsApp No. *</label>
+            <input type="tel" id="mobile" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number"
+              class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">Email Address *</label>
+            <input type="email" id="email" required placeholder="you@example.com"
+              class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm" />
+          </div>
+        </div>
+
+        <!-- City & Role -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">Preferred City / Location *</label>
+            <input type="text" id="city" required placeholder="e.g. Gurgaon, Delhi, Faridabad, Chennai"
+              class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">Job Role (पद चुनें) *</label>
+            <select id="role" required
+              class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm bg-white">
+              <option value="Retail Sales Executive">Retail Sales Executive (स्टोर सेल्स)</option>
+              <option value="In-Shop Promoter (ISP)">In-Shop Promoter / Brand Promoter</option>
+              <option value="Store Cashier">Store Cashier / Billing Executive</option>
+              <option value="Store Team Leader / Manager">Store Team Leader / Store Manager</option>
+              <option value="Warehouse / Inventory Staff">Store Helper / Inventory Staff</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Experience & Current Salary -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">Retail Experience *</label>
+            <select id="experience" required
+              class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm bg-white">
+              <option value="Fresher (0 Years)">Fresher (कोई अनुभव नहीं)</option>
+              <option value="6 Months - 1 Year">6 Months – 1 Year</option>
+              <option value="1 - 3 Years">1 – 3 Years</option>
+              <option value="3+ Years">3+ Years</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">Current / Last Salary (₹/Month)</label>
+            <input type="text" id="currentSalary" placeholder="e.g. 20000 or Fresher"
+              class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm" />
+          </div>
+        </div>
+
+        <!-- Resume Upload -->
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1">Upload Resume (PDF or Word, Max 5MB) *</label>
+          <input type="file" id="resumeFile" accept=".pdf,.doc,.docx" required
+            class="w-full text-sm text-slate-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100 border border-slate-300 rounded-lg p-1.5" />
+        </div>
+
+        <!-- Consent Checkbox -->
+        <div class="flex items-start gap-2 pt-1">
+          <input type="checkbox" id="consent" checked required class="mt-1 h-4 w-4 text-indigo-600 rounded border-slate-300" />
+          <label for="consent" class="text-xs text-slate-500 leading-relaxed">
+            I agree to share my resume and contact details for retail job opportunities and authorize the recruitment team to contact me via Call, SMS, or WhatsApp.
+          </label>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" id="submitBtn"
+          class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl shadow-md transition duration-200 flex items-center justify-center gap-2 text-base">
+          <span>Submit Application / आवेदन जमा करें</span>
+        </button>
+      </form>
+    </div>
+
+    <!-- Success Screen (Hidden initially) -->
+    <div id="successCard" class="hidden bg-white rounded-2xl shadow-lg border border-emerald-100 p-8 text-center">
+      <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl font-bold">
+        ✓
+      </div>
+      <h2 class="text-2xl font-bold text-slate-900">Application Received!</h2>
+      <p class="text-slate-600 mt-2 text-sm">
+        आपका रिज़्यूमे सफलतापूर्वक जमा हो गया है। हमारी HR टीम जल्द ही आपसे संपर्क करेगी।
+      </p>
+      
+      <div class="mt-6 p-4 bg-slate-50 rounded-xl border border-slate-200">
+        <p class="text-xs font-semibold text-slate-700 mb-3">क्या आपका कोई दोस्त रिटेल सेल्स जॉब ढूंढ रहा है? नीचे क्लिक करके शेयर करें:</p>
+        <button onclick="shareOnWhatsApp()"
+          class="bg-green-600 hover:bg-green-700 text-white font-semibold py-2.5 px-5 rounded-lg text-sm inline-flex items-center gap-2 shadow">
+          Share Job Link on WhatsApp
+        </button>
+      </div>
+
+      <button onclick="location.reload()" class="mt-6 text-indigo-600 text-xs font-semibold underline">
+        Submit Another Application
+      </button>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 text-center py-4 text-xs">
+    <p>© 2026 Retail Manpower & Staffing Solutions. No registration fees charged from candidates.</p>
+  </footer>
+
+  <script>
+    // यहाँ अपना GOOGLE APPS SCRIPT WEB APP URL पेस्ट करें
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbztCiNN_o1O6AoYtpaI_Rv9mGQFcNK3pQ4XLC6062jMXGzg0yJfgB1ediHFcKpcNdOs/exec";
+
+    document.getElementById("jobForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const fileInput = document.getElementById("resumeFile");
+      const file = fileInput.files[0];
+
+      if (!file) {
+        alert("Please upload your resume.");
+        return;
+      }
+
+      if (file.size > 5 * 1024 * 1024) {
+        alert("File size 5MB से कम होनी चाहिए।");
+        return;
+      }
+
+      const btn = document.getElementById("submitBtn");
+      btn.disabled = true;
+      btn.innerHTML = `<span>Uploading Resume... कृपया प्रतीक्षा करें...</span>`;
+
+      const reader = new FileReader();
+      reader.onload = function (event) {
+        const base64Data = event.target.result.split(",")[1];
+
+        const payload = {
+          name: document.getElementById("name").value.trim(),
+          mobile: document.getElementById("mobile").value.trim(),
+          email: document.getElementById("email").value.trim(),
+          city: document.getElementById("city").value.trim(),
+          role: document.getElementById("role").value,
+          experience: document.getElementById("experience").value,
+          currentSalary: document.getElementById("currentSalary").value.trim() || "Not Mentioned",
+          consent: document.getElementById("consent").checked,
+          fileName: file.name,
+          mimeType: file.type,
+          fileData: base64Data
+        };
+
+        fetch(SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify(payload)
+        })
+        .then(res => res.json())
+        .then(response => {
+          if (response.status === "success") {
+            document.getElementById("formCard").classList.add("hidden");
+            document.getElementById("successCard").classList.remove("hidden");
+          } else {
+            alert("Error: " + response.message);
+            btn.disabled = false;
+            btn.innerHTML = `<span>Submit Application / आवेदन जमा करें</span>`;
+          }
+        })
+        .catch(err => {
+          alert("Network error! कृपया दोबारा प्रयास करें।");
+          btn.disabled = false;
+          btn.innerHTML = `<span>Submit Application / आवेदन जमा करें</span>`;
+        });
+      };
+
+      reader.readAsDataURL(file);
+    });
+
+    function shareOnWhatsApp() {
+      const text = encodeURIComponent("Urgent Hiring for Retail Sales Staff, Cashiers & Store Managers (Salary ₹18,000 - ₹35,000 + PF/ESIC). Apply online for free here: " + window.location.href);
+      window.open("https://wa.me/?text=" + text, "_blank");
+    }
+  </script>
+</body>
+</html>
